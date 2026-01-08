@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="common-model">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/lib/common-model.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

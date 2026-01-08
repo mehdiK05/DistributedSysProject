@@ -1,0 +1,36 @@
+distributed-surveillance-system/
+ ├── common-model/                 
+ │    ├── Agent
+ │    ├── Metric
+ │    └── Alert
+ │
+ ├── agent-project/               
+ │    ├── controller/
+ │    │    └── AgentController
+ │    ├── network/
+ │    │    ├── NetworkUtils
+ │    │    ├── TcpSender
+ │    │    └── UdpSender        
+ │
+ └── server-project/              
+      ├── controller/
+      │    ├── AgentController
+      │    ├── AlertController
+      │    └── MetricController
+      │
+      ├── model/
+      │    └── User        
+      │
+      ├── network/
+      │    ├── NetworkServer
+      │    ├── UdpReceiver    
+      │    ├── TcpReceiver    
+      │    └── RmiServer      
+      │
+      ├── Storage/
+      │    ├── MetricSaver    
+      │    ├── MetricSaver
+      │    └── Saver   
+      │
+      └── view/
+        

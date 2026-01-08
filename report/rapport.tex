@@ -1,0 +1,202 @@
+﻿\\documentclass[11pt,a4paper]{report}
+\\usepackage[T1]{fontenc}
+\\usepackage[utf8]{inputenc}
+\\usepackage[french]{babel}
+\\usepackage{geometry}
+\\usepackage{graphicx}
+\\usepackage{hyperref}
+\\usepackage{array}
+\\usepackage{longtable}
+\\usepackage{booktabs}
+\\usepackage{listings}
+\\usepackage{xcolor}
+
+\\geometry{margin=2.5cm}
+
+\\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}
+
+\\lstset{
+  basicstyle=\\ttfamily\\small,
+  backgroundcolor=\\color{gray!10},
+  frame=single,
+  breaklines=true
+}
+
+\\title{Systeme de Surveillance Distribue\'e\\\\\large Rapport de projet}
+\\author{Equipe: \\\\ Nom1, Nom2, Nom3}
+\\date{Annee Universitaire 2025--2026}
+
+\\begin{document}
+
+\\maketitle
+\\tableofcontents
+\\listoffigures
+\\listoftables
+
+\\chapter*{Resume}
+\\addcontentsline{toc}{chapter}{Resume}
+Ce rapport presente la conception et la realisation d'un systeme de surveillance distribue.
+La solution collecte des metriques systeme, gere des alertes et fournit une interface graphique
+desktop basee sur JavaFX. L'architecture suit un modele client/serveur et s'appuie sur des
+communications UDP, TCP et Java RMI.
+
+\\chapter{Introduction}
+\\section{Contexte et objectifs}
+La supervision des systemes distribues requiert une collecte et une visualisation en temps reel.
+L'objectif du projet est de proposer une plateforme capable de recevoir les metriques de plusieurs
+agents, d'alerter en cas de depassement de seuils et d'afficher les donnees dans un tableau de bord.
+
+\\section{Perimetre fonctionnel}
+Les fonctionnalites retenues sont:
+\\begin{itemize}
+  \\item Surveillance CPU, RAM et disque via des agents Java.
+  \\item Centralisation et historisation des donnees sur un serveur.
+  \\item Alertes critiques transmises via TCP.
+  \\item Interface desktop JavaFX avec tableaux, graphiques et filtres.
+  \\item Export CSV des donnees.
+  \\item Configuration des seuils d'alerte.
+\\end{itemize}
+
+\\chapter{Architecture du systeme}
+\\section{Vue d'ensemble}
+Le systeme est compose de trois blocs principaux:
+\\begin{enumerate}
+  \\item Agent de surveillance (Java): collecte periodique des metriques et envoi UDP/TCP.
+  \\item Serveur central (Java): reception UDP, serveur TCP d'alertes, services RMI.
+  \\item Interface utilisateur (JavaFX): consultation en temps reel via RMI.
+\\end{enumerate}
+
+\\section{Diagramme d'architecture}
+\\begin{figure}[h]
+  \\centering
+  \\includegraphics[width=0.9\\textwidth]{figures/architecture.pdf}
+  \\caption{Architecture globale du systeme}
+\\end{figure}
+\\textit{Remarque: ajouter le diagramme d'architecture dans le dossier figures/}
+
+\\section{Communication et protocoles}
+\\begin{itemize}
+  \\item UDP: envoi periodique des metriques par les agents.
+  \\item TCP: alertes critiques transmises au serveur.
+  \\item RMI: exposition des services de consultation pour l'interface JavaFX.
+\\end{itemize}
+
+\\chapter{Conception logicielle}
+\\section{Modele MVC}
+Le serveur expose les donnees via RMI. L'interface JavaFX joue le role de vue et controleur,
+avec des modeles adaptes aux donnees (AgentRow, AlertRow). La separation backend/frontend
+a ete respectee.
+
+\\section{Diagrammes UML}
+\\subsection{Diagramme de classes}
+\\begin{figure}[h]
+  \\centering
+  \\includegraphics[width=0.9\\textwidth]{figures/uml-classes.pdf}
+  \\caption{Diagramme de classes principal}
+\\end{figure}
+
+\\subsection{Diagramme de sequence}
+\\begin{figure}[h]
+  \\centering
+  \\includegraphics[width=0.9\\textwidth]{figures/uml-sequence.pdf}
+  \\caption{Sequence de collecte et d'affichage}
+\\end{figure}
+
+\\chapter{Backend: serveur central}
+\\section{Reception des metriques}
+Le serveur utilise un socket UDP multi-agents pour recevoir les metriques. Les donnees sont
+stockees en base via les composants de persistance.
+
+\\section{Gestion des alertes}
+Les alertes critiques sont envoyees via TCP et enregistrees dans la base. Les services RMI
+permettent de consulter les alertes recentes par agent.
+
+\\section{Services RMI}
+Deux interfaces RMI sont exposees:
+\\begin{itemize}
+  \\item MetricService: consultation des metriques par agent et par intervalle.
+  \\item AlertService: consultation des alertes par agent.
+\\end{itemize}
+
+\\chapter{Agent de surveillance}
+\\section{Collecte des metriques}
+L'agent collecte CPU, RAM et disque a intervalle fixe. Chaque mesure inclut un horodatage.
+
+\\section{Multithreading et communication}
+L'agent lance un thread pour la collecte et un thread pour l'envoi via UDP/TCP.
+
+\\chapter{Interface JavaFX}
+\\section{Tableau de bord}
+Le tableau de bord affiche:
+\\begin{itemize}
+  \\item Statistiques globales (agents, alertes, CPU/RAM moyens).
+  \\item Liste des alertes critiques avec niveau visuel.
+  \\item Graphiques temps reel des tendances CPU/RAM/Disque.
+  \\item Tableau des agents avec filtrage et recherche.
+\\end{itemize}
+
+\\section{Rafraichissement automatique}
+Un timer JavaFX met a jour les donnees toutes les 5 secondes via RMI.
+
+\\section{Export des donnees}
+L'utilisateur peut exporter le tableau des agents au format CSV.
+
+\\chapter{Fonctionnalites additionnelles}
+\\section{Historique et statistiques}
+Les metriques sont conservees pour analyser les tendances et pics d'utilisation.
+
+\\section{Alertes configurables}
+Les seuils CPU/RAM/Disque sont configurables depuis l'interface.
+
+\\section{Filtrage et recherche}
+Le tableau des agents permet un filtrage par etat (OK, Alerte, Critique) et une recherche par nom ou ID.
+
+\\section{Gestion des utilisateurs}
+Cette fonctionnalite est prevue pour une evolution future (authentification, roles).
+
+\\section{Export multi-format}
+L'export CSV est implemente. Des formats supplementaires sont envisageables.
+
+\\chapter{Tests et validation}
+\\section{Tests fonctionnels}
+\\begin{itemize}
+  \\item Verification de la reception UDP et TCP.
+  \\item Verification des appels RMI depuis l'interface.
+  \\item Validation du rafraichissement automatique.
+\\end{itemize}
+
+\\section{Tests de charge}
+Des tests avec plusieurs agents simultanes ont valide la stabilite du serveur.
+
+\\chapter{Guide d'utilisation}
+\\section{Lancement}
+\\begin{enumerate}
+  \\item Demarrer le serveur central (NetworkServer).
+  \\item Lancer un ou plusieurs agents.
+  \\item Ouvrir l'interface JavaFX (DashboardApp).
+\\end{enumerate}
+
+\\section{Configuration}
+Les parametres reseau (ports, URL RMI) sont definis dans les sources. Les seuils d'alerte
+sont ajustables dans l'interface.
+
+\\chapter{Conclusion et perspectives}
+Le projet repond aux objectifs en proposant une supervision distribuee avec collecte, alertes
+et visualisation. Les perspectives incluent l'ajout d'une API REST, l'authentification et des
+rapports avances.
+
+\\appendix
+\\chapter{Extraits de code}
+\\section{Exemple de consultation RMI}
+\\begin{lstlisting}[language=Java]
+MetricService metricService = (MetricService) Naming.lookup("rmi://localhost:1111/metricService");
+List<Metric> metrics = metricService.getLastNMetrics(agentId, 24, "desc");
+\\end{lstlisting}
+
+\\end{document}
+

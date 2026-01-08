@@ -1,0 +1,10 @@
+<component name="ArtifactManager">
+  <artifact name="common-model:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/common_model_jar</output-path>
+    <root id="root">
+      <element id="archive" name="common-model.jar">
+        <element id="module-output" name="common-model" />
+      </element>
+    </root>
+  </artifact>
+</component>
